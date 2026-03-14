@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payroll 2026 WIG Dashboard</title>
+  <style>
+    :root {
+      --bg: #081522;
+      --bg-2: #0d1f31;
+      --panel: rgba(15, 32, 51, 0.94);
+      --panel-2: rgba(20, 41, 64, 0.9);
+      --panel-3: rgba(12, 28, 46, 0.92);
+      --line: rgba(124, 160, 197, 0.22);
+      --line-2: rgba(124, 160, 197, 0.12);
+      --text: #e8f1fb;
+      --muted: #9fb4c8;
+      --accent: #6fb6ff;
+      --accent-2: #99ccff;
+      --success: #39c98a;
+      --warn: #ffbe55;
+      --danger: #ff7f7f;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      --radius: 24px;
+      --radius-sm: 18px;
+      --max: 1440px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(84, 153, 255, 0.18), transparent 30%),
+        radial-gradient(circle at top right, rgba(103, 199, 255, 0.12), transparent 28%),
+        linear-gradient(180deg, #07111c 0%, #091827 48%, #0b1c2d 100%);
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 24px 24px 40px;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      margin-bottom: 20px;
+      backdrop-filter: blur(12px);
+      background: rgba(7, 18, 30, 0.72);
+      border: 1px solid var(--line-2);
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(111, 182, 255, 0.2), rgba(111, 182, 255, 0.05));
+      border: 1px solid rgba(111, 182, 255, 0.25);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-links a {
+      padding: 10px 14px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      border-color: var(--line);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 22px;
+      margin-bottom: 22px;
+    }
+
+    .hero-main,
+    .hero-side,
+    .card {
+      background: linear-gradient(180deg, rgba(14, 29, 46, 0.95), rgba(11, 24, 40, 0.95));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-main {
+      padding: 34px;
+      min-height: 320px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-main::before {
+      content: "";
+      position: absolute;
+      inset: auto -80px -100px auto;
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(111, 182, 255, 0.18), transparent 65%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      background: rgba(111, 182, 255, 0.08);
+      border: 1px solid rgba(111, 182, 255, 0.18);
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 44px;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      max-width: 780px;
+    }
+
+    .hero-copy {
+      margin: 0;
+      color: #c5d4e2;
+      font-size: 16px;
+      line-height: 1.7;
+      max-width: 850px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .pill {
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent-2);
+      background: rgba(111, 182, 255, 0.08);
+      border: 1px solid rgba(111, 182, 255, 0.18);
+    }
+
+    .hero-side {
+      padding: 22px;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 18px;
+    }
+
+    .goal {
+      background: linear-gradient(180deg, rgba(18, 39, 62, 0.96), rgba(13, 30, 48, 0.96));
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 20px;
+    }
+
+    .goal .label,
+    .mini-label,
+    .card-label {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .goal .value {
+      font-size: 18px;
+      line-height: 1.55;
+      font-weight: 700;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .mini-stat {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line-2);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .mini-value {
+      font-size: 30px;
+      line-height: 1;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .mini-copy {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .section {
+      margin-top: 22px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 23px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+      max-width: 760px;
+      text-align: right;
+    }
+
+    .grid-4,
+    .grid-3,
+    .grid-2 {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+
+    .card {
+      padding: 22px;
+    }
+
+    .kpi-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::after {
+      content: "";
+      position: absolute;
+      right: -50px;
+      bottom: -50px;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(111, 182, 255, 0.12), transparent 68%);
+      pointer-events: none;
+    }
+
+    .kpi-value {
+      font-size: 40px;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 8px;
+      letter-spacing: -0.03em;
+    }
+
+    .kpi-text,
+    .body-copy {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .list {
+      margin: 12px 0 0;
+      padding-left: 18px;
+    }
+
+    .list li {
+      margin-bottom: 10px;
+      color: #d7e5f3;
+      line-height: 1.55;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+
+    .timeline-row {
+      background: linear-gradient(180deg, rgba(14, 30, 47, 0.96), rgba(11, 24, 40, 0.96));
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: 170px 1fr 120px;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .timeline-date {
+      color: var(--accent-2);
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+    }
+
+    .timeline-task {
+      font-size: 15px;
+      line-height: 1.55;
+      color: #e4effb;
+    }
+
+    .status {
+      justify-self: end;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 12px;
+      min-width: 92px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+    }
+
+    .planned { background: rgba(111, 182, 255, 0.12); color: var(--accent-2); border-color: rgba(111, 182, 255, 0.2); }
+    .support { background: rgba(255, 190, 85, 0.12); color: var(--warn); border-color: rgba(255, 190, 85, 0.18); }
+    .target { background: rgba(57, 201, 138, 0.12); color: var(--success); border-color: rgba(57, 201, 138, 0.18); }
+
+    .tracker-wrap {
+      overflow-x: auto;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(14, 30, 47, 0.96), rgba(11, 24, 40, 0.96));
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 980px;
+    }
+
+    thead th {
+      text-align: left;
+      padding: 16px 16px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      background: rgba(255,255,255,0.02);
+      border-bottom: 1px solid var(--line);
+    }
+
+    tbody td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line-2);
+      vertical-align: top;
+      color: #deebf7;
+      font-size: 14px;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+
+    .action-input,
+    .action-textarea,
+    .action-select {
+      width: 100%;
+      border: 1px solid rgba(124, 160, 197, 0.28);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font: inherit;
+      outline: none;
+    }
+
+    .action-input:focus,
+    .action-textarea:focus,
+    .action-select:focus {
+      border-color: rgba(111, 182, 255, 0.55);
+      box-shadow: 0 0 0 3px rgba(111, 182, 255, 0.12);
+    }
+
+    .action-input[type="date"] {
+      color-scheme: dark;
+    }
+
+    .action-textarea {
+      resize: vertical;
+      min-height: 72px;
+      line-height: 1.45;
+    }
+
+    .tracker-actions {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 11px 16px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    button:hover { transform: translateY(-1px); }
+
+    .primary-btn {
+      background: linear-gradient(135deg, #5daeff, #8ac7ff);
+      color: #08203a;
+    }
+
+    .secondary-btn {
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .tracker-status {
+      color: var(--muted);
+      font-size: 13px;
+      min-height: 20px;
+    }
+
+    .footer-note {
+      margin-top: 22px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+      padding-bottom: 20px;
+    }
+
+    @media (max-width: 1180px) {
+      .hero,
+      .grid-4,
+      .grid-3,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-head p {
+        margin-top: 6px;
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .wrap { padding: 16px 16px 32px; }
+      .nav {
+        border-radius: 24px;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      h1 { font-size: 34px; }
+      .hero-main { padding: 24px; }
+      .timeline-row { grid-template-columns: 1fr; }
+      .status { justify-self: start; }
+      .hero-stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <div class="brand">
+        <div class="brand-mark">WIG</div>
+        <div>Payroll 2026 Dashboard</div>
+      </div>
+      <div class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#timeline">Milestones</a>
+        <a href="#tracker">Action Tracker</a>
+        <a href="#risks">Risks</a>
+      </div>
+    </nav>
+
+    <section class="hero" id="overview">
+      <div class="hero-main">
+        <div class="eyebrow">Goal Setting Action Plan</div>
+        <h1>Payroll 2026 WIG Dashboard</h1>
+        <p class="hero-copy">
+          This dashboard converts the Payroll 2026 WIG worksheet into a concise management view focused on reducing late and inaccurate timesheets, improving payroll review time, and strengthening follow-through through targeted training, documentation updates, and milestone accountability.
+        </p>
+        <div class="pill-row">
+          <div class="pill">Payroll Accuracy</div>
+          <div class="pill">Timely Timesheets</div>
+          <div class="pill">Training Completion</div>
+          <div class="pill">Process Accountability</div>
+        </div>
+      </div>
+
+      <div class="hero-side">
+        <div class="goal">
+          <div class="label">Goal Statement</div>
+          <div class="value">
+            Reduce the number of timesheets submitted late or with errors in order to create more review time, reduce payroll adjustments, and improve overall payroll reliability.
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="mini-stat">
+            <div class="mini-label">Error Reduction</div>
+            <div class="mini-value">20%</div>
+            <div class="mini-copy">Target reduction in payroll errors from the worksheet.</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-label">Baseline Date</div>
+            <div class="mini-value" style="font-size: 22px; line-height: 1.2;">April 1, 2026</div>
+            <div class="mini-copy">Baseline for late timesheets and errors established by April 1, 2026.</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-label">Training Prep</div>
+            <div class="mini-value" style="font-size: 22px; line-height: 1.2;">May 1, 2026</div>
+            <div class="mini-copy">Training schedule, documentation, and FAQ flyer ready by May 1, 2026.</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-label">Training Complete</div>
+            <div class="mini-value" style="font-size: 22px; line-height: 1.2;">August 1, 2026</div>
+            <div class="mini-copy">All targeted workgroup training delivered by August 1, 2026.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-label">Why This Goal Matters</div>
+          <ul class="list">
+            <li>Helps ensure employees are paid correctly and on time.</li>
+            <li>Supports more accurate W-2 reporting and payroll records.</li>
+            <li>Creates more review time before payroll is finalized.</li>
+            <li>Reduces corrections, off-cycle work, and reprocessing effort.</li>
+            <li>Frees staff capacity for other payroll and finance priorities.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-label">Measures of Success</div>
+          <ul class="list">
+            <li>Fewer late timesheets received.</li>
+            <li>Fewer timesheets submitted with errors.</li>
+            <li>Improved review time before payroll processing.</li>
+            <li>Reduced number of downstream payroll corrections.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-label">Skills and Resources Required</div>
+          <ul class="list">
+            <li>Dedicated staff time for training and follow-up.</li>
+            <li>Management support to reinforce accountability.</li>
+            <li>Updated online documentation for timesheet completion.</li>
+            <li>FAQ flyer to address common submission issues.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="timeline">
+      <div class="section-head">
+        <h2>Milestone Timeline</h2>
+        <p>Milestones reflect the sequence from baseline establishment through training deployment and active performance monitoring.</p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-row">
+          <div class="timeline-date">April 1, 2026</div>
+          <div class="timeline-task">Establish a baseline for late timesheets and payroll errors.</div>
+          <div class="status planned">Planned</div>
+        </div>
+        <div class="timeline-row">
+          <div class="timeline-date">April 15, 2026</div>
+          <div class="timeline-task">Identify workgroups that need additional training.</div>
+          <div class="status planned">Planned</div>
+        </div>
+        <div class="timeline-row">
+          <div class="timeline-date">April 15, 2026</div>
+          <div class="timeline-task">Secure management support needed to reinforce responsiveness and participation.</div>
+          <div class="status support">Support</div>
+        </div>
+        <div class="timeline-row">
+          <div class="timeline-date">May 1, 2026</div>
+          <div class="timeline-task">Communicate and schedule trainings for the identified workgroups.</div>
+          <div class="status planned">Planned</div>
+        </div>
+        <div class="timeline-row">
+          <div class="timeline-date">May 1, 2026</div>
+          <div class="timeline-task">Update online documentation and publish a frequently asked questions flyer.</div>
+          <div class="status planned">Planned</div>
+        </div>
+        <div class="timeline-row">
+          <div class="timeline-date">August 1, 2026</div>
+          <div class="timeline-task">Conduct targeted trainings and begin ongoing performance improvement monitoring.</div>
+          <div class="status target">Target</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tracker">
+      <div class="section-head">
+        <h2>Milestone Action Tracker</h2>
+        <p>Use this section to record milestone-related action items, assign dates, update status, and capture notes. Entries save in the browser so the dashboard can function as a lightweight working tracker.</p>
+      </div>
+
+      <div class="tracker-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 17%;">Milestone</th>
+              <th style="width: 22%;">Action Item</th>
+              <th style="width: 12%;">Target Date</th>
+              <th style="width: 12%;">Completed Date</th>
+              <th style="width: 12%;">Status</th>
+              <th style="width: 25%;">Notes</th>
+            </tr>
+          </thead>
+          <tbody id="trackerBody"></tbody>
+        </table>
+      </div>
+
+      <div class="tracker-actions">
+        <div class="btn-row">
+          <button class="primary-btn" id="addRowBtn">Add Action Item</button>
+          <button class="secondary-btn" id="saveBtn">Save Tracker</button>
+          <button class="secondary-btn" id="resetBtn">Reset to Default</button>
+        </div>
+        <div class="tracker-status" id="saveStatus">Tracker ready.</div>
+      </div>
+    </section>
+
+    <section class="section" id="risks">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-label">Primary Risk</div>
+          <div class="body-copy">Major implementation obstacle identified in the worksheet.</div>
+          <ul class="list">
+            <li><strong>No response from employees and supervisors</strong> could delay training participation, reduce accountability, and weaken the effort to reduce late and inaccurate timesheets.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-label">Mitigation Strategy</div>
+          <ul class="list">
+            <li>Escalate non-response issues to higher management.</li>
+            <li>Use management sponsorship to reinforce participation expectations.</li>
+            <li>Support staff with clearer documentation and FAQ materials.</li>
+            <li>Track milestone actions and follow-up dates to maintain momentum.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      Payroll 2026 WIG dashboard structured from the worksheet goal statement, dated action plan, success measures, identified risk, and listed support needs.
+    </div>
+  </div>
+
+  <script>
+    const defaultRows = [
+      {
+        milestone: 'Establish baseline',
+        actionItem: 'Compile current late timesheet and payroll error data.',
+        targetDate: '2026-04-01',
+        completedDate: '',
+        status: 'Not Started',
+        notes: ''
+      },
+      {
+        milestone: 'Identify workgroups',
+        actionItem: 'Confirm departments or workgroups requiring additional training.',
+        targetDate: '2026-04-15',
+        completedDate: '',
+        status: 'Not Started',
+        notes: ''
+      },
+      {
+        milestone: 'Management support',
+        actionItem: 'Coordinate escalation path and communication expectations with management.',
+        targetDate: '2026-04-15',
+        completedDate: '',
+        status: 'Not Started',
+        notes: ''
+      },
+      {
+        milestone: 'Training schedule',
+        actionItem: 'Publish training dates and notify affected workgroups.',
+        targetDate: '2026-05-01',
+        completedDate: '',
+        status: 'Not Started',
+        notes: ''
+      },
+      {
+        milestone: 'Documentation update',
+        actionItem: 'Finalize online documentation and FAQ flyer.',
+        targetDate: '2026-05-01',
+        completedDate: '',
+        status: 'Not Started',
+        notes: ''
+      },
+      {
+        milestone: 'Conduct trainings',
+        actionItem: 'Complete training sessions and start ongoing monitoring.',
+        targetDate: '2026-08-01',
+        completedDate: '',
+        status: 'Not Started',
+        notes: ''
+      }
+    ];
+
+    const storageKey = 'payroll-wig-action-tracker-v1';
+    const trackerBody = document.getElementById('trackerBody');
+    const saveStatus = document.getElementById('saveStatus');
+    const addRowBtn = document.getElementById('addRowBtn');
+    const saveBtn = document.getElementById('saveBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    function loadRows() {
+      try {
+        const saved = localStorage.getItem(storageKey);
+        if (!saved) return [...defaultRows];
+        const parsed = JSON.parse(saved);
+        return Array.isArray(parsed) && parsed.length ? parsed : [...defaultRows];
+      } catch (e) {
+        return [...defaultRows];
+      }
+    }
+
+    function statusOptions(selected) {
+      const options = ['Not Started', 'In Progress', 'Blocked', 'Complete'];
+      return options.map(option => `
+        <option value="${option}" ${selected === option ? 'selected' : ''}>${option}</option>
+      `).join('');
+    }
+
+    function renderRows(rows) {
+      trackerBody.innerHTML = rows.map((row, index) => `
+        <tr>
+          <td><input class="action-input milestone-input" data-index="${index}" value="${escapeHtml(row.milestone || '')}" /></td>
+          <td><textarea class="action-textarea action-item-input" data-index="${index}">${escapeHtml(row.actionItem || '')}</textarea></td>
+          <td><input type="date" class="action-input target-date-input" data-index="${index}" value="${escapeHtml(row.targetDate || '')}" /></td>
+          <td><input type="date" class="action-input completed-date-input" data-index="${index}" value="${escapeHtml(row.completedDate || '')}" /></td>
+          <td>
+            <select class="action-select status-input" data-index="${index}">
+              ${statusOptions(row.status || 'Not Started')}
+            </select>
+          </td>
+          <td><textarea class="action-textarea notes-input" data-index="${index}">${escapeHtml(row.notes || '')}</textarea></td>
+        </tr>
+      `).join('');
+    }
+
+    function collectRows() {
+      const rows = [];
+      const rowCount = trackerBody.querySelectorAll('tr').length;
+      for (let i = 0; i < rowCount; i++) {
+        rows.push({
+          milestone: trackerBody.querySelector(`.milestone-input[data-index="${i}"]`)?.value || '',
+          actionItem: trackerBody.querySelector(`.action-item-input[data-index="${i}"]`)?.value || '',
+          targetDate: trackerBody.querySelector(`.target-date-input[data-index="${i}"]`)?.value || '',
+          completedDate: trackerBody.querySelector(`.completed-date-input[data-index="${i}"]`)?.value || '',
+          status: trackerBody.querySelector(`.status-input[data-index="${i}"]`)?.value || 'Not Started',
+          notes: trackerBody.querySelector(`.notes-input[data-index="${i}"]`)?.value || ''
+        });
+      }
+      return rows;
+    }
+
+    function saveRows(message = 'Tracker saved.') {
+      const rows = collectRows();
+      localStorage.setItem(storageKey, JSON.stringify(rows));
+      saveStatus.textContent = message;
+    }
+
+    function addRow() {
+      const rows = collectRows();
+      rows.push({
+        milestone: '',
+        actionItem: '',
+        targetDate: '',
+        completedDate: '',
+        status: 'Not Started',
+        notes: ''
+      });
+      renderRows(rows);
+      saveStatus.textContent = 'New row added. Save when ready.';
+    }
+
+    function resetRows() {
+      localStorage.setItem(storageKey, JSON.stringify(defaultRows));
+      renderRows(defaultRows);
+      saveStatus.textContent = 'Tracker reset to default milestone actions.';
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    addRowBtn.addEventListener('click', addRow);
+    saveBtn.addEventListener('click', () => saveRows('Tracker saved to this browser.'));
+    resetBtn.addEventListener('click', resetRows);
+    trackerBody.addEventListener('input', () => {
+      saveStatus.textContent = 'Unsaved changes.';
+    });
+
+    renderRows(loadRows());
+  </script>
+</body>
+</html>
